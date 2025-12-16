@@ -1,0 +1,80 @@
+# Dependencies
+node_modules/
+new_backup/
+# Build outputs
+.svelte-kit/
+build/
+dist/
+
+# Vite output
+.vite/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Project logs
+logs.txt
+new_backup/logs.txt
+
+# Lock files (optional - uncomment if you want to ignore)
+# package-lock.json
+
+# Coverage
+coverage/
+
+# Cache
+.cache/
+
+# Dependency directories
+jspm_packages/
+
+# Optional npm cache directory
+.npm/
+
+# Optional eslint cache
+.eslintcache
+
+# Svelte config and backup
+*.svelte.config.js
+
+# Static generated files
+static/facehandle.js
+static/descriptors/
+static/face/
+static/models/
+
+# Backup and temp files
+*.bak
+*.tmp
+~$*
+new_backup/*.bak
+new_backup/*.tmp
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Certificates and keys
+*.pem
+*.key
+*.crt
+*.csr
+
+# Swap files
+*.swp

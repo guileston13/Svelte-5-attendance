@@ -1,0 +1,945 @@
+/* ==========================================================================
+   School Management System - Global Styles
+   SvelteKit 5 + Tailwind CSS
+   ========================================================================== */
+
+/* Tailwind CSS Base Layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   CSS Custom Properties (Design Tokens)
+   ========================================================================== */
+@layer base {
+  :root {
+    /* Color scheme - synced with Tailwind config */
+    --color-primary: 59 130 246;
+    --color-primary-dark: 37 99 235;
+    --color-secondary: 147 51 234;
+    --color-success: 34 197 94;
+    --color-warning: 245 158 11;
+    --color-error: 239 68 68;
+    
+    /* Neutral colors */
+    --color-background: 248 250 252;
+    --color-surface: 255 255 255;
+    --color-text-primary: 15 23 42;
+    --color-text-secondary: 100 116 139;
+    --color-text-muted: 148 163 184;
+    --color-border: 226 232 240;
+    
+    /* Spacing scale */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    
+    /* Border radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-full: 9999px;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    
+    /* Transitions */
+    --transition-fast: 150ms;
+    --transition-normal: 250ms;
+    --transition-slow: 350ms;
+    
+    /* Z-index scale */
+    --z-dropdown: 50;
+    --z-sticky: 60;
+    --z-modal: 70;
+    --z-toast: 80;
+    --z-tooltip: 90;
+  }
+  
+  /* Dark mode variables (for future enhancement) */
+  .dark {
+    --color-background: 15 23 42;
+    --color-surface: 30 41 59;
+    --color-text-primary: 248 250 252;
+    --color-text-secondary: 148 163 184;
+    --color-border: 51 65 85;
+  }
+}
+
+/* ==========================================================================
+   Base Element Styles
+   ========================================================================== */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans text-neutral-900 bg-neutral-50;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-neutral-900 leading-tight;
+  }
+  
+  h1 { @apply text-3xl md:text-4xl; }
+  h2 { @apply text-2xl md:text-3xl; }
+  h3 { @apply text-xl md:text-2xl; }
+  h4 { @apply text-lg md:text-xl; }
+  h5 { @apply text-base md:text-lg; }
+  h6 { @apply text-sm md:text-base; }
+  
+  p {
+    @apply text-neutral-600 leading-relaxed;
+  }
+  
+  a {
+    @apply text-primary-600 hover:text-primary-700 transition-colors duration-150;
+  }
+  
+  /* Focus styles for accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+  }
+  
+  /* Selection */
+  ::selection {
+    @apply bg-primary-100 text-primary-900;
+  }
+}
+
+/* ==========================================================================
+   Component Layer - Reusable Component Styles
+   ========================================================================== */
+@layer components {
+  /* -------------------------------------------------------------------------
+     Buttons
+     ------------------------------------------------------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 
+           px-4 py-2 
+           font-medium text-sm 
+           rounded-lg 
+           transition-all duration-200 
+           focus:outline-none focus:ring-2 focus:ring-offset-2 
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply btn bg-primary-600 text-white 
+           hover:bg-primary-700 
+           focus:ring-primary-500 
+           active:bg-primary-800;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-neutral-100 text-neutral-700 
+           hover:bg-neutral-200 
+           focus:ring-neutral-500 
+           active:bg-neutral-300;
+  }
+  
+  .btn-success {
+    @apply btn bg-success-600 text-white 
+           hover:bg-success-700 
+           focus:ring-success-500;
+  }
+  
+  .btn-warning {
+    @apply btn bg-warning-500 text-white 
+           hover:bg-warning-600 
+           focus:ring-warning-500;
+  }
+  
+  .btn-error {
+    @apply btn bg-error-600 text-white 
+           hover:bg-error-700 
+           focus:ring-error-500;
+  }
+  
+  .btn-ghost {
+    @apply btn bg-transparent text-neutral-600 
+           hover:bg-neutral-100 
+           focus:ring-neutral-500;
+  }
+  
+  .btn-outline {
+    @apply btn bg-transparent border-2 border-primary-600 text-primary-600 
+           hover:bg-primary-50 
+           focus:ring-primary-500;
+  }
+  
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+  
+  .btn-icon {
+    @apply p-2;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Form Elements
+     ------------------------------------------------------------------------- */
+  .form-label {
+    @apply block text-sm font-medium text-neutral-700 mb-1.5;
+  }
+  
+  .form-input {
+    @apply w-full px-4 py-2.5 
+           text-neutral-900 placeholder-neutral-400 
+           bg-white 
+           border border-neutral-300 rounded-lg 
+           transition-all duration-200 
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 
+           disabled:bg-neutral-100 disabled:cursor-not-allowed;
+  }
+  
+  .form-input-error {
+    @apply form-input border-error-500 focus:ring-error-500 focus:border-error-500;
+  }
+  
+  .form-select {
+    @apply form-input pr-10 appearance-none bg-no-repeat bg-right;
+    background-size: 1.5rem 1.5rem;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  }
+  
+  .form-textarea {
+    @apply form-input resize-y min-h-[100px];
+  }
+  
+  .form-checkbox {
+    @apply w-4 h-4 
+           text-primary-600 
+           border-neutral-300 rounded 
+           focus:ring-primary-500 focus:ring-offset-0 
+           transition-colors duration-200;
+  }
+  
+  .form-radio {
+    @apply w-4 h-4 
+           text-primary-600 
+           border-neutral-300 
+           focus:ring-primary-500 focus:ring-offset-0 
+           transition-colors duration-200;
+  }
+  
+  .form-error {
+    @apply text-sm text-error-600 mt-1;
+  }
+  
+  .form-hint {
+    @apply text-sm text-neutral-500 mt-1;
+  }
+  
+  .form-group {
+    @apply space-y-1.5;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Cards
+     ------------------------------------------------------------------------- */
+  .card {
+    @apply bg-white rounded-xl shadow-soft border border-neutral-200/50 
+           overflow-hidden;
+  }
+  
+  .card-header {
+    @apply px-6 py-4 border-b border-neutral-200 bg-neutral-50/50;
+  }
+  
+  .card-body {
+    @apply p-6;
+  }
+  
+  .card-footer {
+    @apply px-6 py-4 border-t border-neutral-200 bg-neutral-50/50;
+  }
+  
+  .card-title {
+    @apply text-lg font-semibold text-neutral-900;
+  }
+  
+  .card-hover {
+    @apply card transition-all duration-200 
+           hover:shadow-lg hover:-translate-y-0.5;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Badges
+     ------------------------------------------------------------------------- */
+  .badge {
+    @apply inline-flex items-center gap-1 
+           px-2.5 py-0.5 
+           text-xs font-medium 
+           rounded-full;
+  }
+  
+  .badge-primary {
+    @apply badge bg-primary-100 text-primary-800;
+  }
+  
+  .badge-success {
+    @apply badge bg-success-100 text-success-800;
+  }
+  
+  .badge-warning {
+    @apply badge bg-warning-100 text-warning-800;
+  }
+  
+  .badge-error {
+    @apply badge bg-error-100 text-error-800;
+  }
+  
+  .badge-neutral {
+    @apply badge bg-neutral-100 text-neutral-700;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Tables
+     ------------------------------------------------------------------------- */
+  .table-container {
+    @apply overflow-x-auto rounded-lg border border-neutral-200;
+  }
+  
+  .table {
+    @apply w-full text-sm text-left;
+  }
+  
+  .table thead {
+    @apply bg-neutral-50 border-b border-neutral-200;
+  }
+  
+  .table th {
+    @apply px-4 py-3 font-semibold text-neutral-700 whitespace-nowrap;
+  }
+  
+  .table td {
+    @apply px-4 py-3 text-neutral-600;
+  }
+  
+  .table tbody tr {
+    @apply border-b border-neutral-100 last:border-b-0 
+           hover:bg-neutral-50 transition-colors duration-150;
+  }
+  
+  .table-striped tbody tr:nth-child(even) {
+    @apply bg-neutral-50/50;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Alerts
+     ------------------------------------------------------------------------- */
+  .alert {
+    @apply flex items-start gap-3 
+           p-4 
+           rounded-lg 
+           border;
+  }
+  
+  .alert-info {
+    @apply alert bg-primary-50 border-primary-200 text-primary-800;
+  }
+  
+  .alert-success {
+    @apply alert bg-success-50 border-success-200 text-success-800;
+  }
+  
+  .alert-warning {
+    @apply alert bg-warning-50 border-warning-200 text-warning-800;
+  }
+  
+  .alert-error {
+    @apply alert bg-error-50 border-error-200 text-error-800;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Modal
+     ------------------------------------------------------------------------- */
+  .modal-overlay {
+    @apply fixed inset-0 z-[70] 
+           bg-black/50 backdrop-blur-sm 
+           flex items-center justify-center 
+           p-4;
+  }
+  
+  .modal {
+    @apply bg-white rounded-xl shadow-xl 
+           w-full max-w-lg max-h-[90vh] 
+           overflow-hidden 
+           animate-scale-in;
+  }
+  
+  .modal-header {
+    @apply flex items-center justify-between 
+           px-6 py-4 
+           border-b border-neutral-200;
+  }
+  
+  .modal-body {
+    @apply p-6 overflow-y-auto;
+  }
+  
+  .modal-footer {
+    @apply flex items-center justify-end gap-3 
+           px-6 py-4 
+           border-t border-neutral-200 
+           bg-neutral-50;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Sidebar
+     ------------------------------------------------------------------------- */
+  .sidebar {
+    @apply fixed top-0 left-0 z-40 
+           w-64 h-screen 
+           bg-white border-r border-neutral-200 
+           flex flex-col 
+           transition-transform duration-300;
+  }
+  
+  .sidebar-collapsed {
+    @apply w-16;
+  }
+  
+  .sidebar-header {
+    @apply flex items-center gap-3 
+           px-4 py-4 
+           border-b border-neutral-200;
+  }
+  
+  .sidebar-nav {
+    @apply flex-1 overflow-y-auto py-4;
+  }
+  
+  .sidebar-link {
+    @apply flex items-center gap-3 
+           px-4 py-2.5 mx-2 
+           text-sm font-medium text-neutral-600 
+           rounded-lg 
+           transition-all duration-200 
+           hover:bg-neutral-100 hover:text-neutral-900;
+  }
+  
+  .sidebar-link-active {
+    @apply sidebar-link bg-primary-50 text-primary-700 
+           hover:bg-primary-100;
+  }
+  
+  .sidebar-footer {
+    @apply border-t border-neutral-200 p-4;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Loading Spinner
+     ------------------------------------------------------------------------- */
+  .spinner {
+    @apply inline-block 
+           w-5 h-5 
+           border-2 border-current border-t-transparent 
+           rounded-full 
+           animate-spin;
+  }
+  
+  .spinner-sm {
+    @apply w-4 h-4;
+  }
+  
+  .spinner-lg {
+    @apply w-8 h-8 border-4;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Avatar
+     ------------------------------------------------------------------------- */
+  .avatar {
+    @apply inline-flex items-center justify-center 
+           w-10 h-10 
+           rounded-full 
+           bg-primary-100 text-primary-700 
+           font-semibold text-sm 
+           overflow-hidden;
+  }
+  
+  .avatar-sm {
+    @apply w-8 h-8 text-xs;
+  }
+  
+  .avatar-lg {
+    @apply w-14 h-14 text-lg;
+  }
+  
+  .avatar-xl {
+    @apply w-20 h-20 text-2xl;
+  }
+  
+  .avatar img {
+    @apply w-full h-full object-cover;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Dropdown
+     ------------------------------------------------------------------------- */
+  .dropdown {
+    @apply relative inline-block;
+  }
+  
+  .dropdown-menu {
+    @apply absolute right-0 top-full 
+           mt-2 
+           min-w-[200px] 
+           bg-white rounded-lg shadow-lg 
+           border border-neutral-200 
+           py-1 
+           z-50 
+           animate-fade-in-down;
+  }
+  
+  .dropdown-item {
+    @apply flex items-center gap-2 
+           w-full px-4 py-2 
+           text-sm text-neutral-700 
+           hover:bg-neutral-100 
+           transition-colors duration-150;
+  }
+  
+  .dropdown-divider {
+    @apply border-t border-neutral-200 my-1;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Stats Cards
+     ------------------------------------------------------------------------- */
+  .stat-card {
+    @apply card p-5;
+  }
+  
+  .stat-icon {
+    @apply flex items-center justify-center 
+           w-12 h-12 
+           rounded-xl 
+           text-white;
+  }
+  
+  .stat-value {
+    @apply text-2xl font-bold text-neutral-900;
+  }
+  
+  .stat-label {
+    @apply text-sm text-neutral-500;
+  }
+  
+  .stat-change {
+    @apply text-xs font-medium;
+  }
+  
+  .stat-change-up {
+    @apply stat-change text-success-600;
+  }
+  
+  .stat-change-down {
+    @apply stat-change text-error-600;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Tabs
+     ------------------------------------------------------------------------- */
+  .tabs {
+    @apply flex border-b border-neutral-200;
+  }
+  
+  .tab {
+    @apply px-4 py-2.5 
+           text-sm font-medium text-neutral-600 
+           border-b-2 border-transparent 
+           -mb-px 
+           transition-all duration-200 
+           hover:text-neutral-900 hover:border-neutral-300;
+  }
+  
+  .tab-active {
+    @apply tab text-primary-600 border-primary-600 
+           hover:text-primary-600 hover:border-primary-600;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Pagination
+     ------------------------------------------------------------------------- */
+  .pagination {
+    @apply flex items-center gap-1;
+  }
+  
+  .pagination-item {
+    @apply flex items-center justify-center 
+           w-9 h-9 
+           text-sm font-medium text-neutral-600 
+           rounded-lg 
+           transition-all duration-200 
+           hover:bg-neutral-100;
+  }
+  
+  .pagination-item-active {
+    @apply pagination-item bg-primary-600 text-white 
+           hover:bg-primary-700;
+  }
+  
+  .pagination-item-disabled {
+    @apply pagination-item opacity-50 cursor-not-allowed 
+           hover:bg-transparent;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Toast Notifications
+     ------------------------------------------------------------------------- */
+  .toast-container {
+    @apply fixed bottom-4 right-4 z-[80] 
+           flex flex-col gap-2;
+  }
+  
+  .toast {
+    @apply flex items-center gap-3 
+           min-w-[300px] max-w-md 
+           px-4 py-3 
+           bg-white rounded-lg shadow-lg 
+           border border-neutral-200 
+           animate-slide-in-right;
+  }
+  
+  .toast-success {
+    @apply toast border-l-4 border-l-success-500;
+  }
+  
+  .toast-error {
+    @apply toast border-l-4 border-l-error-500;
+  }
+  
+  .toast-warning {
+    @apply toast border-l-4 border-l-warning-500;
+  }
+  
+  .toast-info {
+    @apply toast border-l-4 border-l-primary-500;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Progress Bar
+     ------------------------------------------------------------------------- */
+  .progress {
+    @apply w-full h-2 bg-neutral-200 rounded-full overflow-hidden;
+  }
+  
+  .progress-bar {
+    @apply h-full bg-primary-600 rounded-full transition-all duration-300;
+  }
+  
+  .progress-bar-success {
+    @apply bg-success-500;
+  }
+  
+  .progress-bar-warning {
+    @apply bg-warning-500;
+  }
+  
+  .progress-bar-error {
+    @apply bg-error-500;
+  }
+  
+  /* -------------------------------------------------------------------------
+     Tooltip
+     ------------------------------------------------------------------------- */
+  .tooltip {
+    @apply relative inline-block;
+  }
+  
+  .tooltip-content {
+    @apply absolute z-[90] 
+           px-2 py-1 
+           text-xs text-white 
+           bg-neutral-800 rounded 
+           whitespace-nowrap 
+           opacity-0 invisible 
+           transition-all duration-200;
+  }
+  
+  .tooltip:hover .tooltip-content {
+    @apply opacity-100 visible;
+  }
+  
+  .tooltip-top .tooltip-content {
+    @apply bottom-full left-1/2 -translate-x-1/2 mb-2;
+  }
+  
+  .tooltip-bottom .tooltip-content {
+    @apply top-full left-1/2 -translate-x-1/2 mt-2;
+  }
+}
+
+/* ==========================================================================
+   Utility Layer - Custom Utilities
+   ========================================================================== */
+@layer utilities {
+  /* Text utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Custom scrollbar styling */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.neutral.300') transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300 rounded-full;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-400;
+  }
+  
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r;
+  }
+  
+  /* Glass morphism */
+  .glass {
+    @apply bg-white/80 backdrop-blur-lg;
+  }
+  
+  .glass-dark {
+    @apply bg-neutral-900/80 backdrop-blur-lg;
+  }
+  
+  /* Truncate with ellipsis */
+  .truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .truncate-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  /* Aspect ratios */
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+  
+  .aspect-video {
+    aspect-ratio: 16 / 9;
+  }
+  
+  .aspect-portrait {
+    aspect-ratio: 3 / 4;
+  }
+  
+  /* Safe area padding for mobile */
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  /* Animation delays */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+}
+
+/* ==========================================================================
+   Page-Specific Styles
+   ========================================================================== */
+
+/* Login Page Styles */
+.login-container {
+  @apply min-h-screen flex items-center justify-center 
+         bg-gradient-to-br from-primary-600 via-primary-700 to-secondary-700 
+         p-4;
+}
+
+.login-card {
+  @apply w-full max-w-md 
+         bg-white rounded-2xl shadow-2xl 
+         overflow-hidden;
+}
+
+.login-header {
+  @apply bg-gradient-to-r from-primary-600 to-secondary-600 
+         px-8 py-10 text-center text-white;
+}
+
+.login-body {
+  @apply p-8;
+}
+
+/* Dashboard Styles */
+.dashboard-header {
+  @apply flex flex-col sm:flex-row sm:items-center sm:justify-between 
+         gap-4 mb-6;
+}
+
+.dashboard-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6;
+}
+
+/* Data Table Styles */
+.data-table-wrapper {
+  @apply card overflow-hidden;
+}
+
+.data-table-header {
+  @apply flex flex-col sm:flex-row sm:items-center sm:justify-between 
+         gap-4 p-4 border-b border-neutral-200;
+}
+
+.data-table-search {
+  @apply relative flex-1 max-w-xs;
+}
+
+.data-table-search input {
+  @apply form-input pl-10;
+}
+
+.data-table-search-icon {
+  @apply absolute left-3 top-1/2 -translate-y-1/2 
+         text-neutral-400 w-5 h-5;
+}
+
+/* Attendance Status Badges */
+.status-present {
+  @apply badge-success;
+}
+
+.status-absent {
+  @apply badge-error;
+}
+
+.status-late {
+  @apply badge-warning;
+}
+
+.status-excused {
+  @apply badge bg-purple-100 text-purple-800;
+}
+
+/* Role Badges */
+.role-admin {
+  @apply badge bg-red-100 text-red-800;
+}
+
+.role-teacher {
+  @apply badge bg-blue-100 text-blue-800;
+}
+
+.role-student {
+  @apply badge bg-green-100 text-green-800;
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  body {
+    @apply bg-white text-black;
+  }
+  
+  .sidebar,
+  .btn,
+  .modal-overlay {
+    display: none !important;
+  }
+  
+  .card {
+    @apply shadow-none border;
+  }
+}
+
+/* ==========================================================================
+   Responsive Helpers
+   ========================================================================== */
+@screen md {
+  .sidebar-mobile {
+    @apply hidden;
+  }
+}
+
+@screen lg {
+  .container-dashboard {
+    @apply max-w-7xl mx-auto;
+  }
+}
